@@ -17,7 +17,7 @@ class_names = {
 goal_box = (500, 50, 600, 150)
 
 ie = Core()
-model = ie.read_model(model="openvino_signs/best.xml")
+model = ie.read_model(model="/home/aisaias/Documentos/Codes/Prueba/Trayectorias/modeloCars/CarsOVModel/best.xml")
 
 compiled_model = ie.compile_model(
     model=model,
