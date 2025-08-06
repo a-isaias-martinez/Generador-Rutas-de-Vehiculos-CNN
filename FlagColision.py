@@ -10,14 +10,14 @@ class_names = {
     0: "vehicle",
     1: "obstacle1",
     2: "obstacle2",
-    3: "trafficlight"  # se descarta
+    3: "trafficlight"  #0 se descarta
 }
 
 # Zona destino (x1, y1, x2, y2)
 goal_box = (500, 50, 600, 150)
 
 ie = Core()
-model = ie.read_model(model="openvino_signs/best.xml")
+model = ie.read_model(model="/home/aisaias/Documentos/Codes/Prueba/Trayectorias/modeloCars/CarsOVModel/best.xml")
 
 compiled_model = ie.compile_model(
     model=model,
@@ -167,7 +167,7 @@ while True:
     # Dibujar línea de trayectoria si hay vehículo
     if centers["vehicle"] is not None:
         goal_center = ((goal_box[0] + goal_box[2]) // 2, (goal_box[1] + goal_box[3]) // 2)
-        cv2.line(frame, centers["vehicle"], goal_center, (255, 255, 0), 2)
+        cv2.line(frame, centers["vehicle"][0:2], goal_center, (255, 255, 0), 2)
         
         _, _, vx1, vy1, vx2, vy2 = centers["vehicle"]
         vehicle_box = (vx1, vy1, vx2, vy2)
