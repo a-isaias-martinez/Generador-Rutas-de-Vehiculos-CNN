@@ -148,8 +148,7 @@ def check_trajectory_collision(vehicle_box, goal_box, obstacles):
 
     return blocked, intersecting
 
-import cv2
-import numpy as np
+
 
 def plan_trajectory(vehicle_box, destination_box, obstacle_boxes, frame_shape):
     def box_center(box):

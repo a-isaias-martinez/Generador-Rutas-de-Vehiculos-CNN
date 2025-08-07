@@ -200,7 +200,6 @@ def draw_trajectory(frame, trajectory):
         cv2.circle(frame, pt, 4, (0, 0, 255), -1)
 
 def plan_trajectory_smooth_multi(vehicle_box, goal_box, obstacle_boxes, frame_shape, blocked, num_points=20):
-    import numpy as np
     def get_center(box):
         x1, y1, x2, y2 = box
         return ((x1 + x2) // 2, (y1 + y2) // 2)
@@ -233,8 +232,9 @@ def plan_trajectory_smooth_multi(vehicle_box, goal_box, obstacle_boxes, frame_sh
         return [tuple(P0), tuple(P3)]
     direction = direction / norm
     perp = np.array([-direction[1], direction[0]])
-
-    for scale in [0.3, -0.3, 0.5, -0.5, 0.7, -0.7]:  # diferentes grados de desvío
+    
+    for scale in [0.3 -0.3, 0.5, -0.5, 0.75, -0.75]:
+    #for scale in [0.3, -0.3, 0.5, -0.5, 0.7, -0.7]:  # diferentes grados de desvío
         dist = norm * abs(scale)
         offset = perp * dist
 
@@ -246,15 +246,10 @@ def plan_trajectory_smooth_multi(vehicle_box, goal_box, obstacle_boxes, frame_sh
             continue
 
         curve = bezier_curve(P0, P1, P2, P3, num_points)
-
+        
         if is_curve_clear(curve, obstacle_boxes):
             return curve
-
-    print("[WARNING] No se pudo encontrar una curva libre. Usando línea recta.")
     return [tuple(P0), tuple(P3)]
-
-
-
 
 while True:
     ret, frame = cap.read()
