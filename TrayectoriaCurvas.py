@@ -272,12 +272,8 @@ while True:
         obstacle_boxes = [(ox1, oy1, ox2, oy2) for _, _, ox1, oy1, ox2, oy2 in centers["obstacles"]]
 
 
-
-        # Verificar colisión de trayectoria
-        
-
         blocked, intersecting = check_trajectory_collision(vehicle_box, goal_box, obstacle_boxes)
-        trajectory = plan_trajectory_smooth(vehicle_box, goal_box, obstacle_boxes, frame.shape, blocked,35)
+        trajectory = plan_trajectory_smooth(vehicle_box, goal_box, obstacle_boxes, frame.shape, blocked)
 
                 # Dibuja curva
         for i in range(len(trajectory) - 1):
