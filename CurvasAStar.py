@@ -219,8 +219,8 @@ while True:
         obstacle_boxes = [(ox1, oy1, ox2, oy2) for _, _, ox1, oy1, ox2, oy2 in centers["obstacles"]]
         vehicle_center = centers["vehicle"][:2]
         blocked, intersecting = check_trajectory_collision(vehicle_box, goal_box, obstacle_boxes)
-        grid = generate_occupancy_grid(frame.shape, obstacle_boxes)
-        cell_size = 10
+        cell_size = 30
+        grid = generate_occupancy_grid(frame.shape, obstacle_boxes,cell_size,30)
 
         start = (centers["vehicle"][1] // cell_size, centers["vehicle"][0] // cell_size)
         goal = (goal_center[1] // cell_size, goal_center[0] // cell_size)
